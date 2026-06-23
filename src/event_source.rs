@@ -124,12 +124,9 @@ fn check_response(response: Response) -> Result<Response, Error> {
     }
     let content_type =
         if let Some(content_type) = response.headers().get(&reqwest::header::CONTENT_TYPE) {
-            content_type
+            content_type.clone()
         } else {
-            return Err(Error::InvalidContentType(
-                HeaderValue::from_static(""),
-                response,
-            ));
+            HeaderValue::from_static("text/event-stream")
         };
     if content_type
         .to_str()
